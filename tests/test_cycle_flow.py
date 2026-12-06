@@ -54,7 +54,8 @@ def test_warning_at_day_five_and_recycle_at_day_seven(session_factory, session):
     assert ensure_utc(reminders[0].cycle_started_at) == T0
     assert ensure_utc(reminders[0].warning_due_at) == now5
     assert ensure_utc(reminders[0].sent_at) == now5
-    assert {item.recipient_role for item in notifier.sent} == {"owner", "supervisor"}
+    # 需求原文：预警只发负责人；回收才通知负责人与主管
+    assert {item.recipient_role for item in notifier.sent} == {"owner"}
     assert {item.kind for item in notifier.sent} == {"lead_recycle_warning"}
     assert lead.pool_status == "owned"
 
@@ -86,6 +87,7 @@ def test_warning_at_day_five_and_recycle_at_day_seven(session_factory, session):
         str(fresh.recycled_from_owner_id),
         str(SUPERVISOR),
     }
+    assert sum(1 for item in notifier.sent if item.kind == "lead_recycle_warning") == 1
 
 
 def test_reclaim_blocked_until_equals_recycle_time_plus_fifteen_days(session_factory, session):

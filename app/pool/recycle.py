@@ -197,7 +197,12 @@ def _remind(
     )
     supervisor = resolve_supervisor(lead)
     items = build_notifications(
-        REMINDER_KIND, lead, payload, owner_id=lead.owner_id, supervisor_id=supervisor
+        REMINDER_KIND,
+        lead,
+        payload,
+        owner_id=lead.owner_id,
+        supervisor_id=supervisor,
+        include_supervisor=False,  # 需求原文：预警只给负责人，回收才通知负责人与主管
     )
     try:
         with session.begin_nested():

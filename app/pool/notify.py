@@ -91,7 +91,10 @@ def build_notifications(
     *,
     owner_id: UUID | None,
     supervisor_id: str | None,
+    include_supervisor: bool = True,
 ) -> list[PoolNotification]:
+    """按角色生成通知：预警只发负责人，回收才同时发主管。"""
+
     cycle_key = payload.get("cycle_started_at") or payload.get("recycled_at") or ""
     items: list[PoolNotification] = []
     if owner_id is not None:
@@ -107,7 +110,7 @@ def build_notifications(
                 dedupe_key=f"{kind}:{lead.id}:owner:{cycle_key}",
             )
         )
-    if supervisor_id:
+    if include_supervisor and supervisor_id:
         items.append(
             PoolNotification(
                 kind=kind,

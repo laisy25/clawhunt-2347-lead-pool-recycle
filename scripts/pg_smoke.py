@@ -78,12 +78,13 @@ def main() -> int:
         warning_lead = session.get(Lead, ids["PG·满 5 天预警"])
         assert warning_lead.pool_status == "owned"
         outbox = session.scalars(select(NotificationOutbox)).all()
-        assert {row.recipient_role for row in outbox} == {"owner", "supervisor"}
-        assert len(outbox) == 4  # 2 条线索 × (负责人 + 主管)
+        # 预警只发负责人（需求原文），2 条线索 → 2 条发件箱记录
+        assert {row.recipient_role for row in outbox} == {"owner"}
+        assert len(outbox) == 2
         print(
             "day5 reminder cycles:",
             sorted({str(ensure_utc(row.cycle_started_at)) for row in reminders}),
-            "roles=owner+supervisor",
+            "recipient=owner only",
         )
 
     # 多实例：SKIP LOCKED 下第二个会话看不到第一个会话锁住的行

@@ -154,9 +154,17 @@ def main() -> int:
             )
         session.commit()
 
-    stats = run_recycle_stale_leads(
-        factory, now=T0 + timedelta(days=8), settings=SETTINGS, notifier=notifier
-    )
+    # 批量场景逐条 INFO 会刷屏，这里只看每批汇总（stats.per_batch 同样能证明分批）
+    recycle_logger = logging.getLogger("app.pool.recycle")
+    previous_level = recycle_logger.level
+    recycle_logger.setLevel(logging.WARNING)
+    try:
+        stats = run_recycle_stale_leads(
+            factory, now=T0 + timedelta(days=8), settings=SETTINGS, notifier=notifier
+        )
+    finally:
+        recycle_logger.setLevel(previous_level)
+    print("（逐条明细日志已降级，仅保留每批汇总）")
     print(f"stats: {stats.as_dict()}")
 
     with factory() as session:

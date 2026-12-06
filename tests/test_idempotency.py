@@ -61,7 +61,8 @@ def test_two_runs_at_day_five_send_one_reminder(session_factory, session):
     assert second.duplicates == 1
     assert session.scalar(select(func.count()).select_from(LeadReminder)) == 1
     warnings = [item for item in notifier.sent if item.kind == "lead_recycle_warning"]
-    assert len(warnings) == 2  # 负责人 + 主管，各一次
+    assert len(warnings) == 1  # 只发负责人，且同一计时周期只发一次
+    assert warnings[0].recipient_role == "owner"
 
 
 def test_recycle_field_values_stable_across_runs(session_factory, session):

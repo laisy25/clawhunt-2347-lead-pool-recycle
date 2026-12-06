@@ -82,9 +82,10 @@ curl -X POST -H "X-Internal-Token: dev-token" \
 发生时间不早于提交时间 48 小时（恰好 48 小时算有效，48 小时零 1 秒算无效）。
 `record_followup()` 只在有效时刷新 `last_follow_up_at`，无效跟进照样落库留痕。
 
-**第 5 天提醒**：`now - 计时起点 ≥ reminder_days` 且未到回收线时，给负责人（有主管则一并）
-发「2 天后将回收」。`crm_lead_reminder` 的 `(org_id, lead_id, cycle_started_at)` 唯一键保证
-同一计时周期只发一次；换新周期（有效跟进或重新分配）会再提醒一次。
+**第 5 天提醒**：`now - 计时起点 ≥ reminder_days` 且未到回收线时，**只给负责人**发
+「2 天后将回收」（需求原文如此；主管只在回收时收到通知）。`crm_lead_reminder` 的
+`(org_id, lead_id, cycle_started_at)` 唯一键保证同一计时周期只发一次；换新周期
+（有效跟进或重新分配）会再提醒一次。
 
 **第 7 天回收**：条件 UPDATE（`WHERE pool_status='owned'`）把 `owner_id` 置空、
 `pool_status='public'`、`recycle_count+1`，同时写 `recycled_from_owner_id` 与
