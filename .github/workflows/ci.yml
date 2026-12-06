@@ -8,7 +8,7 @@ on:
 
 jobs:
   tests:
-    name: pytest（70 个冻结时间用例）
+    name: pytest（71 个冻结时间用例）
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

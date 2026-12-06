@@ -146,6 +146,29 @@ def test_recycle_sends_to_owner_and_supervisor_only_once(session_factory, sessio
     assert len({row.dedupe_key for row in outbox}) == 2
 
 
+def test_missing_supervisor_degrades_to_owner_only(session_factory, session, monkeypatch):
+    """组织架构接口查不到主管时降级为只通知负责人，不阻塞提醒与回收。"""
+
+    monkeypatch.delenv("LEAD_POOL_SUPERVISOR_MAP", raising=False)
+    lead = make_lead(session, supervisor_id=None)
+    session.commit()
+    notifier = RecordingNotifier()
+
+    run_job(session_factory, T0 + timedelta(days=5), notifier=notifier)
+    assert [item.recipient_role for item in notifier.sent] == ["owner"]
+
+    now = T0 + timedelta(days=7)
+    stats = run_job(session_factory, now, notifier=notifier)
+    assert stats.recycled == 1
+    recycled = [item for item in notifier.sent if item.kind == "lead_recycled"]
+    assert {item.recipient_role for item in recycled} == {"owner"}
+    assert reload(session, lead).pool_status == "public"
+
+    outbox = session.scalars(select(NotificationOutbox)).all()
+    assert {row.recipient_role for row in outbox} == {"owner"}
+    assert all(row.status == "sent" for row in outbox)
+
+
 def test_late_run_recycles_without_stale_warning(session_factory, session):
     """任务停跑后补跑：已过回收线的线索直接回收，不补发「2 天后回收」。"""
 

@@ -7,10 +7,10 @@
 
 | Job | 结果 | 内容 |
 | --- | --- | --- |
-| pytest（70 个冻结时间用例） | success | compileall + `python -m pytest` |
+| pytest（71 个冻结时间用例） | success | compileall + `python -m pytest` |
 | PostgreSQL 16 冒烟 + 运行日志样例 | success | GitHub 托管 `postgres:16` 服务容器 + `scripts/demo_run.py` + `scripts/pg_smoke.py` |
 
-同一份代码本地实跑：`python -m pytest` → 70 passed；真实 PostgreSQL 16.9（本机
+同一份代码本地实跑：`python -m pytest` → 71 passed；真实 PostgreSQL 16.9（本机
 `_pg/ext/pgsql`）冒烟 PASS，含 SKIP LOCKED 多实例验证；见 `evidence/tests.txt`、
 `evidence/pg-smoke.txt`、`evidence/run-log.txt`。
 

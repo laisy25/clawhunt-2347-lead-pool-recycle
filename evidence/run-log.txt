@@ -7,55 +7,55 @@
 ==============================================================================
 run @ 第 5 天 09:00
 ==============================================================================
-2026-12-06 09:07:05,193 INFO app.pool.recycle recycle_stale_leads start now=2026-03-07T01:00:00+00:00 tz=Asia/Shanghai batch_size=500 min_reminder_days=5 dry_run=False
-2026-12-06 09:07:05,205 INFO app.pool.recycle reminder queued lead=452fbf45-c2f1-42fd-8b93-61fa59508df1 owner=11111111-1111-1111-1111-111111111111 cycle_started_at=2026-03-02T01:00:00+00:00 warning_due_at=2026-03-07T01:00:00+00:00
-2026-12-06 09:07:05,213 INFO app.pool.recycle reminder queued lead=561147d9-85c9-49f5-b038-3bf96b4804f3 owner=11111111-1111-1111-1111-111111111111 cycle_started_at=2026-03-02T01:00:00+00:00 warning_due_at=2026-03-07T01:00:00+00:00
-2026-12-06 09:07:05,218 INFO app.pool.recycle reminder queued lead=bd0c77db-f27d-45b8-8054-5d7055df9c6e owner=11111111-1111-1111-1111-111111111111 cycle_started_at=2026-03-02T01:00:00+00:00 warning_due_at=2026-03-07T01:00:00+00:00
-2026-12-06 09:07:05,226 INFO app.pool.recycle reminder queued lead=e61e7d86-69b3-4f94-8ff6-35b2a054aae4 owner=11111111-1111-1111-1111-111111111111 cycle_started_at=2026-03-02T01:00:00+00:00 warning_due_at=2026-03-07T01:00:00+00:00
-2026-12-06 09:07:05,236 INFO app.pool.recycle recycle batch=1 scanned=5 reminded=4 recycled=0 skipped=1 duplicates=0
-2026-12-06 09:07:05,238 INFO app.pool.recycle recycle_stale_leads done scanned=5 batches=1 reminded=4 recycled=0 duplicates=0 skipped=1 suppressed_warnings=0 failures=0
+2026-12-06 09:10:34,815 INFO app.pool.recycle recycle_stale_leads start now=2026-03-07T01:00:00+00:00 tz=Asia/Shanghai batch_size=500 min_reminder_days=5 dry_run=False
+2026-12-06 09:10:34,827 INFO app.pool.recycle reminder queued lead=2b6c53a5-5ee0-4d61-9a52-8f93ca96639f owner=11111111-1111-1111-1111-111111111111 cycle_started_at=2026-03-02T01:00:00+00:00 warning_due_at=2026-03-07T01:00:00+00:00
+2026-12-06 09:10:34,832 INFO app.pool.recycle reminder queued lead=2cfc16ba-5bb8-4ab2-a570-6d3dc96c1883 owner=11111111-1111-1111-1111-111111111111 cycle_started_at=2026-03-02T01:00:00+00:00 warning_due_at=2026-03-07T01:00:00+00:00
+2026-12-06 09:10:34,838 INFO app.pool.recycle reminder queued lead=329858a2-2612-4a3e-bf01-3346560ee797 owner=11111111-1111-1111-1111-111111111111 cycle_started_at=2026-03-02T01:00:00+00:00 warning_due_at=2026-03-07T01:00:00+00:00
+2026-12-06 09:10:34,846 INFO app.pool.recycle reminder queued lead=a71b090c-13c2-4973-b6e7-94fa941e0734 owner=11111111-1111-1111-1111-111111111111 cycle_started_at=2026-03-02T01:00:00+00:00 warning_due_at=2026-03-07T01:00:00+00:00
+2026-12-06 09:10:34,851 INFO app.pool.recycle recycle batch=1 scanned=5 reminded=4 recycled=0 skipped=1 duplicates=0
+2026-12-06 09:10:34,853 INFO app.pool.recycle recycle_stale_leads done scanned=5 batches=1 reminded=4 recycled=0 duplicates=0 skipped=1 suppressed_warnings=0 failures=0
 stats: {'scanned': 5, 'batches': 1, 'reminded': 4, 'recycled': 0, 'duplicates': 0, 'skipped_not_due': 1, 'suppressed_warnings': 0, 'failures': 0, 'dry_run': False, 'started_at': '2026-03-07T01:00:00+00:00', 'finished_at': '2026-03-07T01:00:00+00:00', 'per_batch': [{'batch': 1, 'scanned': 5, 'reminded': 4, 'recycled': 0, 'skipped': 1, 'duplicates': 0}]}
 
 ==============================================================================
 run @ 第 6 天 09:00
 ==============================================================================
-2026-12-06 09:07:05,238 INFO app.pool.recycle recycle_stale_leads start now=2026-03-08T01:00:00+00:00 tz=Asia/Shanghai batch_size=500 min_reminder_days=5 dry_run=False
-2026-12-06 09:07:05,241 INFO app.pool.recycle reminder duplicate skipped lead=452fbf45-c2f1-42fd-8b93-61fa59508df1 cycle_started_at=2026-03-02T01:00:00+00:00
-2026-12-06 09:07:05,241 INFO app.pool.recycle reminder duplicate skipped lead=561147d9-85c9-49f5-b038-3bf96b4804f3 cycle_started_at=2026-03-02T01:00:00+00:00
-2026-12-06 09:07:05,242 INFO app.pool.recycle reminder duplicate skipped lead=bd0c77db-f27d-45b8-8054-5d7055df9c6e cycle_started_at=2026-03-02T01:00:00+00:00
-2026-12-06 09:07:05,242 INFO app.pool.recycle reminder duplicate skipped lead=e61e7d86-69b3-4f94-8ff6-35b2a054aae4 cycle_started_at=2026-03-02T01:00:00+00:00
-2026-12-06 09:07:05,242 INFO app.pool.recycle recycle batch=1 scanned=5 reminded=0 recycled=0 skipped=1 duplicates=4
-2026-12-06 09:07:05,243 INFO app.pool.recycle recycle_stale_leads done scanned=5 batches=1 reminded=0 recycled=0 duplicates=4 skipped=1 suppressed_warnings=0 failures=0
+2026-12-06 09:10:34,853 INFO app.pool.recycle recycle_stale_leads start now=2026-03-08T01:00:00+00:00 tz=Asia/Shanghai batch_size=500 min_reminder_days=5 dry_run=False
+2026-12-06 09:10:34,856 INFO app.pool.recycle reminder duplicate skipped lead=2b6c53a5-5ee0-4d61-9a52-8f93ca96639f cycle_started_at=2026-03-02T01:00:00+00:00
+2026-12-06 09:10:34,856 INFO app.pool.recycle reminder duplicate skipped lead=2cfc16ba-5bb8-4ab2-a570-6d3dc96c1883 cycle_started_at=2026-03-02T01:00:00+00:00
+2026-12-06 09:10:34,857 INFO app.pool.recycle reminder duplicate skipped lead=329858a2-2612-4a3e-bf01-3346560ee797 cycle_started_at=2026-03-02T01:00:00+00:00
+2026-12-06 09:10:34,857 INFO app.pool.recycle reminder duplicate skipped lead=a71b090c-13c2-4973-b6e7-94fa941e0734 cycle_started_at=2026-03-02T01:00:00+00:00
+2026-12-06 09:10:34,857 INFO app.pool.recycle recycle batch=1 scanned=5 reminded=0 recycled=0 skipped=1 duplicates=4
+2026-12-06 09:10:34,858 INFO app.pool.recycle recycle_stale_leads done scanned=5 batches=1 reminded=0 recycled=0 duplicates=4 skipped=1 suppressed_warnings=0 failures=0
 stats: {'scanned': 5, 'batches': 1, 'reminded': 0, 'recycled': 0, 'duplicates': 4, 'skipped_not_due': 1, 'suppressed_warnings': 0, 'failures': 0, 'dry_run': False, 'started_at': '2026-03-08T01:00:00+00:00', 'finished_at': '2026-03-08T01:00:00+00:00', 'per_batch': [{'batch': 1, 'scanned': 5, 'reminded': 0, 'recycled': 0, 'skipped': 1, 'duplicates': 4}]}
 
 ==============================================================================
 run @ 第 7 天 09:00
 ==============================================================================
-2026-12-06 09:07:05,243 INFO app.pool.recycle recycle_stale_leads start now=2026-03-09T01:00:00+00:00 tz=Asia/Shanghai batch_size=500 min_reminder_days=5 dry_run=False
-2026-12-06 09:07:05,249 INFO app.pool.recycle recycled lead=452fbf45-c2f1-42fd-8b93-61fa59508df1 org=org-a site=site-1 from_owner=11111111-1111-1111-1111-111111111111 blocked_until=2026-03-24T01:00:00+00:00
-2026-12-06 09:07:05,250 INFO app.pool.recycle recycled lead=561147d9-85c9-49f5-b038-3bf96b4804f3 org=org-a site=site-1 from_owner=11111111-1111-1111-1111-111111111111 blocked_until=2026-03-24T01:00:00+00:00
-2026-12-06 09:07:05,250 INFO app.pool.recycle recycled lead=bd0c77db-f27d-45b8-8054-5d7055df9c6e org=org-a site=site-1 from_owner=11111111-1111-1111-1111-111111111111 blocked_until=2026-03-24T01:00:00+00:00
-2026-12-06 09:07:05,251 INFO app.pool.recycle recycled lead=e61e7d86-69b3-4f94-8ff6-35b2a054aae4 org=org-a site=site-1 from_owner=11111111-1111-1111-1111-111111111111 blocked_until=2026-03-24T01:00:00+00:00
-2026-12-06 09:07:05,257 INFO app.pool.recycle recycle batch=1 scanned=5 reminded=0 recycled=4 skipped=1 duplicates=0
-2026-12-06 09:07:05,257 INFO app.pool.recycle recycle_stale_leads done scanned=5 batches=1 reminded=0 recycled=4 duplicates=0 skipped=1 suppressed_warnings=0 failures=0
+2026-12-06 09:10:34,858 INFO app.pool.recycle recycle_stale_leads start now=2026-03-09T01:00:00+00:00 tz=Asia/Shanghai batch_size=500 min_reminder_days=5 dry_run=False
+2026-12-06 09:10:34,863 INFO app.pool.recycle recycled lead=2b6c53a5-5ee0-4d61-9a52-8f93ca96639f org=org-a site=site-1 from_owner=11111111-1111-1111-1111-111111111111 blocked_until=2026-03-24T01:00:00+00:00
+2026-12-06 09:10:34,864 INFO app.pool.recycle recycled lead=2cfc16ba-5bb8-4ab2-a570-6d3dc96c1883 org=org-a site=site-1 from_owner=11111111-1111-1111-1111-111111111111 blocked_until=2026-03-24T01:00:00+00:00
+2026-12-06 09:10:34,865 INFO app.pool.recycle recycled lead=329858a2-2612-4a3e-bf01-3346560ee797 org=org-a site=site-1 from_owner=11111111-1111-1111-1111-111111111111 blocked_until=2026-03-24T01:00:00+00:00
+2026-12-06 09:10:34,865 INFO app.pool.recycle recycled lead=a71b090c-13c2-4973-b6e7-94fa941e0734 org=org-a site=site-1 from_owner=11111111-1111-1111-1111-111111111111 blocked_until=2026-03-24T01:00:00+00:00
+2026-12-06 09:10:34,868 INFO app.pool.recycle recycle batch=1 scanned=5 reminded=0 recycled=4 skipped=1 duplicates=0
+2026-12-06 09:10:34,869 INFO app.pool.recycle recycle_stale_leads done scanned=5 batches=1 reminded=0 recycled=4 duplicates=0 skipped=1 suppressed_warnings=0 failures=0
 stats: {'scanned': 5, 'batches': 1, 'reminded': 0, 'recycled': 4, 'duplicates': 0, 'skipped_not_due': 1, 'suppressed_warnings': 0, 'failures': 0, 'dry_run': False, 'started_at': '2026-03-09T01:00:00+00:00', 'finished_at': '2026-03-09T01:00:00+00:00', 'per_batch': [{'batch': 1, 'scanned': 5, 'reminded': 0, 'recycled': 4, 'skipped': 1, 'duplicates': 0}]}
 
 ==============================================================================
 run @ 第 8 天 09:00
 ==============================================================================
-2026-12-06 09:07:05,258 INFO app.pool.recycle recycle_stale_leads start now=2026-03-10T01:00:00+00:00 tz=Asia/Shanghai batch_size=500 min_reminder_days=5 dry_run=False
-2026-12-06 09:07:05,273 INFO app.pool.recycle reminder queued lead=e5b60a3c-8e15-471b-a494-226a09836765 owner=11111111-1111-1111-1111-111111111111 cycle_started_at=2026-03-05T01:00:00+00:00 warning_due_at=2026-03-10T01:00:00+00:00
-2026-12-06 09:07:05,279 INFO app.pool.recycle recycle batch=1 scanned=1 reminded=1 recycled=0 skipped=0 duplicates=0
-2026-12-06 09:07:05,279 INFO app.pool.recycle recycle_stale_leads done scanned=1 batches=1 reminded=1 recycled=0 duplicates=0 skipped=0 suppressed_warnings=0 failures=0
+2026-12-06 09:10:34,869 INFO app.pool.recycle recycle_stale_leads start now=2026-03-10T01:00:00+00:00 tz=Asia/Shanghai batch_size=500 min_reminder_days=5 dry_run=False
+2026-12-06 09:10:34,877 INFO app.pool.recycle reminder queued lead=1bb37d88-4db7-4ff9-b11f-acdaef22338e owner=11111111-1111-1111-1111-111111111111 cycle_started_at=2026-03-05T01:00:00+00:00 warning_due_at=2026-03-10T01:00:00+00:00
+2026-12-06 09:10:34,884 INFO app.pool.recycle recycle batch=1 scanned=1 reminded=1 recycled=0 skipped=0 duplicates=0
+2026-12-06 09:10:34,885 INFO app.pool.recycle recycle_stale_leads done scanned=1 batches=1 reminded=1 recycled=0 duplicates=0 skipped=0 suppressed_warnings=0 failures=0
 stats: {'scanned': 1, 'batches': 1, 'reminded': 1, 'recycled': 0, 'duplicates': 0, 'skipped_not_due': 0, 'suppressed_warnings': 0, 'failures': 0, 'dry_run': False, 'started_at': '2026-03-10T01:00:00+00:00', 'finished_at': '2026-03-10T01:00:00+00:00', 'per_batch': [{'batch': 1, 'scanned': 1, 'reminded': 1, 'recycled': 0, 'skipped': 0, 'duplicates': 0}]}
 
 ==============================================================================
 run @ 第 10 天 09:00
 ==============================================================================
-2026-12-06 09:07:05,280 INFO app.pool.recycle recycle_stale_leads start now=2026-03-12T01:00:00+00:00 tz=Asia/Shanghai batch_size=500 min_reminder_days=5 dry_run=False
-2026-12-06 09:07:05,284 INFO app.pool.recycle recycled lead=e5b60a3c-8e15-471b-a494-226a09836765 org=org-a site=site-1 from_owner=11111111-1111-1111-1111-111111111111 blocked_until=2026-03-27T01:00:00+00:00
-2026-12-06 09:07:05,288 INFO app.pool.recycle recycle batch=1 scanned=1 reminded=0 recycled=1 skipped=0 duplicates=0
-2026-12-06 09:07:05,289 INFO app.pool.recycle recycle_stale_leads done scanned=1 batches=1 reminded=0 recycled=1 duplicates=0 skipped=0 suppressed_warnings=0 failures=0
+2026-12-06 09:10:34,886 INFO app.pool.recycle recycle_stale_leads start now=2026-03-12T01:00:00+00:00 tz=Asia/Shanghai batch_size=500 min_reminder_days=5 dry_run=False
+2026-12-06 09:10:34,890 INFO app.pool.recycle recycled lead=1bb37d88-4db7-4ff9-b11f-acdaef22338e org=org-a site=site-1 from_owner=11111111-1111-1111-1111-111111111111 blocked_until=2026-03-27T01:00:00+00:00
+2026-12-06 09:10:34,893 INFO app.pool.recycle recycle batch=1 scanned=1 reminded=0 recycled=1 skipped=0 duplicates=0
+2026-12-06 09:10:34,894 INFO app.pool.recycle recycle_stale_leads done scanned=1 batches=1 reminded=0 recycled=1 duplicates=0 skipped=0 suppressed_warnings=0 failures=0
 stats: {'scanned': 1, 'batches': 1, 'reminded': 0, 'recycled': 1, 'duplicates': 0, 'skipped_not_due': 0, 'suppressed_warnings': 0, 'failures': 0, 'dry_run': False, 'started_at': '2026-03-12T01:00:00+00:00', 'finished_at': '2026-03-12T01:00:00+00:00', 'per_batch': [{'batch': 1, 'scanned': 1, 'reminded': 0, 'recycled': 1, 'skipped': 0, 'duplicates': 0}]}
 
 ==============================================================================
