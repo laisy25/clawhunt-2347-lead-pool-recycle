@@ -1,0 +1,3 @@
+# 线索公海回收任务：每小时整点（Asia/Shanghai）
+# 安装：crontab -e 后粘贴本行（路径与连接串按环境替换）
+0 * * * * cd /srv/lead-pool && LEAD_POOL_DB_URL=postgresql+psycopg://lead_pool@127.0.0.1:5432/lead_pool /usr/bin/python3 -m app.pool.scheduler --once >> /var/log/lead-pool/recycle.log 2>&1

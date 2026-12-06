@@ -1,0 +1,10 @@
+connected: postgresql+psycopg://postgres@127.0.0.1:64763/postgres
+server:     postgresql (16, 9)
+day5 stats: {'scanned': 3, 'batches': 1, 'reminded': 2, 'recycled': 0, 'duplicates': 0, 'skipped_not_due': 1, 'suppressed_warnings': 0, 'failures': 0, 'dry_run': False, 'started_at': '2026-03-07T01:00:00+00:00', 'finished_at': '2026-03-07T01:00:00+00:00', 'per_batch': [{'batch': 1, 'scanned': 3, 'reminded': 2, 'recycled': 0, 'skipped': 1, 'duplicates': 0}]}
+day5 reminder cycles: ['2026-03-02 01:00:00+00:00'] roles=owner+supervisor
+skip locked: PASS（第二个实例看不到被锁候选行）
+day7 run1 stats: {'scanned': 3, 'batches': 1, 'reminded': 0, 'recycled': 2, 'duplicates': 0, 'skipped_not_due': 1, 'suppressed_warnings': 0, 'failures': 0, 'dry_run': False, 'started_at': '2026-03-09T03:00:00+00:00', 'finished_at': '2026-03-09T03:00:00+00:00', 'per_batch': [{'batch': 1, 'scanned': 3, 'reminded': 0, 'recycled': 2, 'skipped': 1, 'duplicates': 0}]}
+day7 run2 stats: {'scanned': 1, 'batches': 1, 'reminded': 0, 'recycled': 0, 'duplicates': 0, 'skipped_not_due': 1, 'suppressed_warnings': 0, 'failures': 0, 'dry_run': False, 'started_at': '2026-03-09T03:00:00+00:00', 'finished_at': '2026-03-09T03:00:00+00:00', 'per_batch': [{'batch': 1, 'scanned': 1, 'reminded': 0, 'recycled': 0, 'skipped': 1, 'duplicates': 0}]}
+recycled PG·到期回收: pool_status=public recycle_count=1 blocked_until=2026-03-24 03:00:00+00:00
+ownership logs=2 reminders=2 outbox=8
+PASS postgres recycle smoke

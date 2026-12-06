@@ -1,0 +1,12 @@
+[Unit]
+Description=每小时整点触发线索公海回收（Asia/Shanghai）
+
+[Timer]
+OnCalendar=*-*-* *:00:00
+Timezone=Asia/Shanghai
+Persistent=true
+RandomizedDelaySec=30
+Unit=recycle-stale-leads.service
+
+[Install]
+WantedBy=timers.target

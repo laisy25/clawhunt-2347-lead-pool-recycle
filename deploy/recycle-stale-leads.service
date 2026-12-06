@@ -1,0 +1,12 @@
+[Unit]
+Description=会员空间平台 · 线索公海回收（recycle_stale_leads）
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/srv/lead-pool
+EnvironmentFile=/etc/lead-pool.env
+ExecStart=/usr/bin/python3 -m app.pool.scheduler --once
+TimeoutStartSec=300
+Nice=10
