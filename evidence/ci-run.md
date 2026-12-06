@@ -2,7 +2,7 @@
 
 - 仓库：https://github.com/laisy25/clawhunt-2347-lead-pool-recycle
 - 工作流：`.github/workflows/ci.yml`（push / pull_request / workflow_dispatch）
-- 运行：https://github.com/laisy25/clawhunt-2347-lead-pool-recycle/actions/runs/47591420674
+- 运行：https://github.com/laisy25/clawhunt-2347-lead-pool-recycle/actions/runs/47591721225
 - 结论：completed / **success**，两个 job 全绿，耗时约 34 秒
 
 | Job | 结果 | 内容 |
@@ -14,5 +14,5 @@
 `_pg/ext/pgsql`）冒烟 PASS，含 SKIP LOCKED 多实例验证；见 `evidence/tests.txt`、
 `evidence/pg-smoke.txt`、`evidence/run-log.txt`。
 
-说明：上面的运行对应代码提交 `fix: 预警只发负责人…`；之后再提交本文件只会改文档、
-不改代码，仓库 Actions 页面可查看每次运行的结论。
+说明：上面的运行对应代码提交 `test: 主管缺失时降级为只通知负责人；口径 71 例`；
+之后再提交本文件只会改文档、不改代码，仓库 Actions 页面可查看每次运行的结论。
