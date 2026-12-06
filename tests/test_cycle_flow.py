@@ -146,6 +146,27 @@ def test_recycle_sends_to_owner_and_supervisor_only_once(session_factory, sessio
     assert len({row.dedupe_key for row in outbox}) == 2
 
 
+def test_notification_failure_does_not_rollback_recycle(session_factory, session):
+    """通知接口失败只把发件箱标 failed，回收本身已经提交，补偿任务可重投。"""
+
+    class FailingNotifier:
+        def send(self, item):
+            raise RuntimeError("notification platform unavailable")
+
+    lead = make_lead(session)
+    session.commit()
+    stats = run_job(session_factory, T0 + timedelta(days=7), notifier=FailingNotifier())
+
+    assert stats.recycled == 1
+    assert stats.failures == 0  # 通知失败不是批失败
+    assert reload(session, lead).pool_status == "public"
+
+    outbox = session.scalars(select(NotificationOutbox)).all()
+    assert len(outbox) == 2
+    assert {row.status for row in outbox} == {"failed"}
+    assert all(row.attempts == 1 and row.last_error for row in outbox)
+
+
 def test_missing_supervisor_degrades_to_owner_only(session_factory, session, monkeypatch):
     """组织架构接口查不到主管时降级为只通知负责人，不阻塞提醒与回收。"""
 

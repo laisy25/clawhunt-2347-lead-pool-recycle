@@ -4,7 +4,7 @@
 本仓库是该工单的完整交付：定时任务、调度配置、新增字段迁移、冻结时间单元测试、运行日志样例与 README。
 
 - 代码仓库：https://github.com/laisy25/clawhunt-2347-lead-pool-recycle
-- CI（GitHub Actions，pytest 71 例 + PostgreSQL 16 冒烟）：见 `evidence/ci-run.md`
+- CI（GitHub Actions，pytest 72 例 + PostgreSQL 16 冒烟）：见 `evidence/ci-run.md`
 
 全部数据为虚构测试数据，不含客户名称与真实个人信息。
 
@@ -17,7 +17,7 @@
 | 公海参数 | `app/pool/config.py` | 站点级 > 组织级 > 环境变量（默认 7 / 5 / 15 天） |
 | 调度配置 | `app/pool/scheduler.py`、`deploy/` | 每小时整点（Asia/Shanghai），常驻或 cron / systemd timer |
 | 新增字段迁移 | `migrations/versions/0001_lead_recycle.py` | `recycled_from_owner_id`、`reclaim_blocked_until` + 预警表 |
-| 单元测试 | `tests/` | 71 个用例，全部冻结时间 |
+| 单元测试 | `tests/` | 72 个用例，全部冻结时间 |
 | 运行日志样例 | `evidence/run-log.txt` | 第 5/6/7 天各跑一次的真实输出 |
 | 测试与数据库证据 | `evidence/tests.txt`、`evidence/pg-smoke.txt` | 本地 pytest、PostgreSQL 16.9 冒烟 |
 | HTTP 入口 | `app/main.py` | `/health` 与内部手动触发接口（令牌保护） |
