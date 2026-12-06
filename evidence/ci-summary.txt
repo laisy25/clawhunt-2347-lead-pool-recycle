@@ -1,15 +1,15 @@
 # CI 运行摘要（GitHub Actions）
 仓库: https://github.com/laisy25/clawhunt-2347-lead-pool-recycle
-运行: https://github.com/laisy25/clawhunt-2347-lead-pool-recycle/actions/runs/47591721225
-commit: dc7755bdcc89e2f683d09746c163c6e09f9d44a8
+运行: https://github.com/laisy25/clawhunt-2347-lead-pool-recycle/actions/runs/47592128011
+commit: 9683957f5987e634bef7030ba29dbd32c0ea4859
 状态: completed / success
-开始: 2026-12-06T01:10:54Z  结束: 2026-12-06T01:11:32Z
+开始: 2026-12-06T01:15:25Z  结束: 2026-12-06T01:16:00Z
 
 | Job | 结论 | 开始 | 结束 | 关键步骤 |
 | --- | --- | --- | --- | --- |
-| pytest（71 个冻结时间用例） | success | 2026-12-06T01:10:56Z | 2026-12-06T01:11:10Z | Run pip install -r requirements.txt -r requirements-test.txt; Run python -m compileall -q app scripts tests migrations; Run python -m pytest |
-| PostgreSQL 16 冒烟 + 运行日志样例 | success | 2026-12-06T01:10:56Z | 2026-12-06T01:11:31Z | Run pip install -r requirements.txt -r requirements-test.txt; Run python scripts/demo_run.py; Run python scripts/pg_smoke.py |
+| PostgreSQL 16 冒烟 + 运行日志样例 | success | 2026-12-06T01:15:27Z | 2026-12-06T01:16:00Z | Run pip install -r requirements.txt -r requirements-test.txt; Run python scripts/demo_run.py; Run python scripts/pg_smoke.py |
+| pytest（72 个冻结时间用例） | success | 2026-12-06T01:15:27Z | 2026-12-06T01:15:48Z | Run pip install -r requirements.txt -r requirements-test.txt; Run python -m compileall -q app scripts tests migrations; Run python -m pytest |
 
 本机同 commit 实跑（见 evidence/tests.txt、evidence/pg-smoke.txt、evidence/run-log.txt）：
-- python -m pytest -> 71 passed
+- python -m pytest -> 72 passed
 - PostgreSQL 16.9 冒烟 -> PASS（含 SKIP LOCKED 多实例验证）
