@@ -2,6 +2,10 @@
 
 会员空间平台的业务员工作台：线索 7 天无有效跟进后自动回收到公海，回收前 2 天提醒负责人。
 本仓库是该工单的完整交付：定时任务、调度配置、新增字段迁移、冻结时间单元测试、运行日志样例与 README。
+
+- 代码仓库：https://github.com/laisy25/clawhunt-2347-lead-pool-recycle
+- CI（GitHub Actions，pytest 70 例 + PostgreSQL 16 冒烟）：见 `evidence/ci-run.md`
+
 全部数据为虚构测试数据，不含客户名称与真实个人信息。
 
 ## 交付物
